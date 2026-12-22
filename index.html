@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Speech — private group chat for friends</title>
+<meta name="description" content="Free Speech is a private, whitelist-only group chat for Android. Install, enter your name and the last 4 digits of your phone, and chat. No accounts, no ads.">
+<style>
+  :root{
+    --bg:#0d0d0f; --bg2:#141417; --card:#1a1a1e; --line:#26262c;
+    --text:#f2f2f0; --muted:#b8b8b2; --faint:#8a8a84;
+    --gold:#f5c518; --gold-dark:#111; --bubble-them:#26262c; --bubble-me:#f5c518;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{padding:22px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:.2px}
+  .logo{width:38px;height:38px;border-radius:11px;background:var(--gold);display:grid;place-items:center;flex:none}
+  .logo svg{width:22px;height:22px}
+  /* hero */
+  .hero{display:grid;gap:44px;padding:34px 0 64px;align-items:center}
+  @media(min-width:860px){.hero{grid-template-columns:1.15fr .85fr;padding:56px 0 84px}}
+  .eyebrow{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+    font-size:13px;color:var(--muted);margin-bottom:20px;background:var(--bg2)}
+  .eyebrow b{color:var(--gold);font-weight:700}
+  h1{font-size:clamp(42px,8vw,68px);line-height:1.04;margin:0 0 16px;letter-spacing:-.5px}
+  h1 .gold{color:var(--gold)}
+  .tagline{font-size:clamp(17px,2.6vw,20px);color:var(--muted);margin:0 0 30px;max-width:34em}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--gold-dark);
+    font-weight:800;font-size:18px;padding:16px 30px;border-radius:14px;text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease;box-shadow:0 8px 28px rgba(245,197,24,.18)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(245,197,24,.26)}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .btn svg{width:20px;height:20px;flex:none}
+  .version-note{color:var(--faint);font-size:14px;margin-top:14px}
+  .version-note a{color:var(--muted)}
+  /* phone mockup */
+  .phone-wrap{display:flex;justify-content:center}
+  .phone{width:min(320px,86vw);background:#000;border:1px solid #333;border-radius:42px;padding:12px;
+    box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 6px #1c1c20}
+  .screen{background:var(--bg2);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;height:560px}
+  .notch{width:110px;height:22px;background:#000;border-radius:0 0 14px 14px;margin:0 auto;flex:none}
+  .appbar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .appbar .logo{width:30px;height:30px;border-radius:9px}
+  .appbar .logo svg{width:17px;height:17px}
+  .appbar .t{font-weight:800;font-size:16px;line-height:1.2}
+  .appbar .s{font-size:12px;color:var(--faint)}
+  .chat{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .msg{max-width:78%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.4}
+  .msg .who{display:block;font-size:11.5px;font-weight:700;margin-bottom:2px}
+  .them{align-self:flex-start;background:var(--bubble-them);border-bottom-left-radius:5px}
+  .them .who{color:var(--gold)}
+  .me{align-self:flex-end;background:var(--bubble-me);color:#161605;border-bottom-right-radius:5px;font-weight:550}
+  .time{align-self:center;font-size:11px;color:var(--faint);margin:2px 0}
+  .composer{display:flex;gap:9px;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
+  .field{flex:1;background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:10px 15px;color:var(--faint);font-size:14px}
+  .send{width:38px;height:38px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none}
+  .send svg{width:17px;height:17px}
+  /* sections */
+  section{padding:56px 0}
+  section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(28px,4.5vw,38px);margin:0 0 10px;letter-spacing:-.3px}
+  .sub{color:var(--muted);margin:0 0 36px;max-width:42em}
+  .grid{display:grid;gap:16px}
+  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card .icon{width:44px;height:44px;border-radius:12px;background:rgba(245,197,24,.12);
+    display:grid;place-items:center;margin-bottom:14px}
+  .card .icon svg{width:23px;height:23px;stroke:var(--gold)}
+  .card h3{margin:0 0 7px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
+  /* steps */
+  .steps{display:grid;gap:16px;counter-reset:step}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:560px) and (max-width:859px){.steps{grid-template-columns:1fr 1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;
+    width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--gold-dark);
+    font-weight:800;font-size:16px;margin-bottom:14px}
+  .step h3{margin:0 0 7px;font-size:17px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+  /* faq */
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1;flex:none}
+  details[open ] summary::after{content:"–"}
+  details p{color:var(--muted);margin:12px 0 2px;font-size:15.5px}
+  /* cta + footer */
+  .cta{text-align:center;padding:72px 0}
+  .cta h2{margin-bottom:12px}
+  .cta p{color:var(--muted);margin:0 auto 30px;max-width:36em}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);font-size:14px}
+  .foot{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--gold)}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+    .btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4V5z" fill="#111"/></svg></span>
+      Free Speech
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><b>Whitelist-only</b> &nbsp;·&nbsp; Android &nbsp;·&nbsp; No accounts, no ads</span>
+      <h1>Just us.<br><span class="gold">Just chat.</span></h1>
+      <p class="tagline">Free Speech is a private group chat for friends — nothing else. Install it, enter your name and the last 4 digits of your phone, and you're in. No sign-up, no password, no feed, no ads.</p>
+      <a class="btn" href="https://github.com/yinshiyi/free-speech-app/releases/latest/download/free-speech.apk">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download for Android
+      </a>
+      <p class="version-note">Current version v0.6 · always the latest build · <a href="https://github.com/yinshiyi/free-speech-app/releases">release notes</a></p>
+    </div>
+
+    <div class="phone-wrap" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="appbar">
+            <span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4V5z" fill="#111"/></svg></span>
+            <span><span class="t">Free Speech</span><br><span class="s">friends only</span></span>
+          </div>
+          <div class="chat">
+            <div class="time">Today</div>
+            <div class="msg them"><span class="who">Alex</span>who's in for dinner Friday?</div>
+            <div class="msg them"><span class="who">Sam</span>me. same place as last time?</div>
+            <div class="msg me">yes! 7pm, I'll book it</div>
+            <div class="msg them"><span class="who">Alex</span>perfect. no group-chat chaos, just us</div>
+            <div class="msg me">exactly why we have this app 😄</div>
+            <div class="msg them"><span class="who">Sam</span>see you both Friday</div>
+          </div>
+          <div class="composer">
+            <div class="field">Message…</div>
+            <div class="send"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 20 4l-4.5 16-3.5-6.5L4 12z" fill="#111"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="alt">
+    <div class="wrap">
+      <h2>Small on purpose</h2>
+      <p class="sub">One room, your friends, plain text. Everything a group chat needs and nothing it doesn't.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Whitelist-only</h3>
+          <p>Only people on the list can join. Your name has to match the last 4 digits of your phone number on file — downloading the app alone gets nobody in.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div>
+          <h3>Push notifications</h3>
+          <p>New messages find you even when the app is closed, with the sender's name and message right in the notification.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
+          <h3>Zero setup</h3>
+          <p>No account, no password, no phone-number sign-up, no server codes to type. Install, enter your name and last 4 digits, chat.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></div>
+          <h3>In-app updates</h3>
+          <p>When a new version is out, the app tells you and updates itself over the old one. The download link above always serves the latest build, too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to join -->
+  <section>
+    <div class="wrap">
+      <h2>How to join</h2>
+      <p class="sub">Four steps, about a minute. You need to be on the whitelist first — if you're not sure, ask the person who invited you.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Download</h3>
+          <p>Tap the download button above to get the latest APK straight to your phone.</p>
+        </div>
+        <div class="step">
+          <h3>Install</h3>
+          <p>Open the downloaded file. If Android asks, allow installs from your browser — it's a one-time toggle.</p>
+        </div>
+        <div class="step">
+          <h3>Allow notifications</h3>
+          <p>Say yes when the app asks, so new messages can reach you when it's closed.</p>
+        </div>
+        <div class="step">
+          <h3>Join</h3>
+          <p>Enter your name and the last 4 digits of your phone number. If they match the whitelist, you're in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <p class="sub">The honest answers.</p>
+      <details>
+        <summary>Why isn't it on the Play Store?</summary>
+        <p>It's a friends-only app, so it's shared directly instead. You download the APK from this page, and the app handles its own updates after that. The only extra step versus Play is the one-time "allow installs" toggle Android shows for apps installed outside the store.</p>
+      </details>
+      <details>
+        <summary>Who can get in? Is it safe?</summary>
+        <p>Only people on the whitelist. Joining requires your name to match the last 4 digits of your phone number on the list, and that check happens on the server — someone who downloads the app but isn't listed can't read or post messages. It's a friend-group gate, designed to keep the room to people who were invited.</p>
+      </details>
+      <details>
+        <summary>I have an iPhone. Can I join?</summary>
+        <p>Not yet — Free Speech is Android-only for now.</p>
+      </details>
+      <details>
+        <summary>How do updates work?</summary>
+        <p>The app checks for a new version when it opens. If one is available, a banner appears; tap it, then tap Install, and the new version replaces the old one — your name and chat stay put. The download button on this page always points at the latest version as well.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>No. There's no sign-up, no password, and no ads. Your name plus the last 4 digits of your phone number is the whole login.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="wrap cta">
+    <h2>See you in the chat</h2>
+    <p>If someone sent you here, you're probably already on the list. Grab the app and say hi.</p>
+    <a class="btn" href="https://github.com/yinshiyi/free-speech-app/releases/latest/download/free-speech.apk">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Download for Android
+    </a>
+    <p class="version-note">v0.6 · Android only · whitelist required</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Free Speech — a private group chat for friends.</span>
+    <span>
+      <a href="https://github.com/yinshiyi/free-speech-app/releases/latest/download/free-speech.apk">Download</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/yinshiyi/free-speech-app/releases">Releases</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
